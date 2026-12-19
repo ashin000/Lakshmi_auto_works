@@ -6,7 +6,7 @@ A bilingual React site for the workshop in Kanjiracode. The public pages open in
 
 ## Publish on Cloudflare Pages
 
-Keep the Git project root at the repository root. Use Node 22.13 or later, the build command `npm run build` and the output directory `dist`. The `functions` folder sits beside `dist` in the repository. Deploy from the connected GitHub project to include the settings API.
+Keep the Git project root at the repository root. Use Node 22.13 or later, the build command `npm run build` and the output directory `dist`. The build bundles the Pages Function from `server/worker.js` into `dist/_worker.js` alongside its route configuration. Deploy from the connected GitHub project.
 
 ### Enable admin publishing once
 
@@ -45,4 +45,4 @@ To exercise the actual Pages Function with a local D1 instance, use `npx wrangle
 
 ## How it loads
 
-The build renders React to HTML for Home, Services, Workshop and Contact. React then handles navigation without downloading a new document. The admin panel has a separate entry point. The homepage uses a responsive WebP photo, defers off-screen imagery and only loads other slides on request. Local Latin WOFF2 fonts come from Fontsource with their licenses in the build. The original vehicle component images are AI-generated illustrations.
+The build renders React to HTML for Home, Services, Workshop and Contact. React then handles navigation without downloading a new document. The admin panel has a separate entry point. The homepage uses a responsive WebP photo, defers off-screen imagery and only loads other slides on request. Local Latin WOFF2 fonts come from Fontsource with their licenses in the build. The vehicle component photos are AI-generated illustrations. After updating originals in `assets/images`, run `npm install --no-save --package-lock=false sharp@0.35.6` and `node scripts/photos.mjs` locally. Commit the responsive WebP files in `assets/optimized`. Publishing needs no image processing library.

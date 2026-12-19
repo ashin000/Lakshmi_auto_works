@@ -1,7 +1,6 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, rm, cp } from 'node:fs/promises';
 import { build, transform } from 'esbuild';
-import sharp from 'sharp';
 import { defaults, validate, schema } from '../src/settings.js';
 
 process.env.NODE_ENV = 'production';
@@ -19,15 +18,7 @@ for (const [family, weight] of [['barlow-condensed',700], ['dm-sans',400], ['dm-
   await cp(src + '/LICENSE', 'dist/assets/fonts/' + family + '-OFL.txt');
 }
 
-const image = file => sharp('assets/images/' + file + '.webp');
-const photo = (source, name, width) => source.resize({ width, withoutEnlargement: true })
-  .webp({ quality: 78, effort: 5 }).toFile('dist/assets/images/' + name + '.webp');
-await Promise.all([
-  photo(image('headlamp'), 'headlamp', 1600),
-  photo(image('headlamp').extract({ left: 479, top: 0, width: 1410, height: 809 }), 'headlamp-mobile', 960),
-  photo(image('battery-test'), 'battery-test', 900),
-  photo(image('alternator'), 'alternator', 760)
-]);
+await cp('assets/optimized', 'dist/assets/images', { recursive: true });
 
 const common = { bundle: true, jsx: 'automatic', logLevel: 'warning' };
 const bundle = await build({
@@ -79,6 +70,11 @@ for (const page of ['index', 'services', 'workshop', 'contact', 'admin']) {
   ].join('\n');
   await writeFile('dist/' + page + '.html', html);
 }
+// Build the settings endpoint here so Pages only has to deploy a single ES module.
+await build({
+  entryPoints: ['server/worker.js'], outfile: 'dist/_worker.js', platform: 'neutral',
+  bundle: true, format: 'esm', target: 'es2020'
+});
 // Pages routes only the settings endpoint through a Function. Photos and HTML stay static.
 await writeFile('dist/_routes.json', JSON.stringify({version: 1, include: ['/api/settings'], exclude: []}));
 await cp('scripts/headers.txt', 'dist/_headers');
