@@ -1,0 +1,28 @@
+{
+  "whatsapp": "+919344744407",
+  "phone": "",
+  "name": "Lekshmi Auto Electrical Works",
+  "nameTa": "லெக்ஷ்மி ஆட்டோ எலெக்ட்ரிக்கல் ஒர்க்ஸ்",
+  "intro": "From a slow start to flickering headlights, we find and repair electrical faults in your vehicle.",
+  "introTa": "வாகனம் ஸ்டார்ட் ஆவதில் சிக்கலா? முன்விளக்கு மினுமினுக்கிறதா? உங்கள் வாகனத்தின் மின் கோளாறுகளைக் கண்டறிந்து சரிசெய்கிறோம்.",
+  "street": "Opposite RC Church, TVM Main Road",
+  "streetTa": "ஆர்.சி. சர்ச் எதிரில், டி.வி.எம். மெயின் ரோடு",
+  "locality": "Kanjiracode, Kanyakumari",
+  "localityTa": "காஞ்சிரகோடு, கன்னியாகுமரி",
+  "state": "Tamil Nadu",
+  "stateTa": "தமிழ்நாடு",
+  "pin": "629155",
+  "maps": "",
+  "greeting": "I’d like to enquire about a vehicle electrical repair. When can I visit?",
+  "greetingTa": "என் வாகனத்தின் மின் கோளாறு பற்றி விசாரிக்க விரும்புகிறேன். எப்போது வரலாம்?",
+  "hours": [
+    {"mode": "confirm", "open": "09:00", "close": "20:00"},
+    {"mode": "open", "open": "09:15", "close": "20:00"},
+    {"mode": "open", "open": "09:00", "close": "20:00"},
+    {"mode": "open", "open": "09:00", "close": "20:00"},
+    {"mode": "open", "open": "09:00", "close": "20:00"},
+    {"mode": "open", "open": "09:00", "close": "20:00"},
+    {"mode": "open", "open": "09:00", "close": "20:00"}
+  ],
+  "services": ["battery", "starter", "wiring", "lighting", "alternator", "diagnostics"]
+}

@@ -1,40 +1,48 @@
 # Lekshmi Auto Electrical Works
 
-A Tamil and English static website for the auto electrical workshop opposite RC Church on TVM Main Road, Kanjiracode, Kanyakumari.
+A bilingual React site for the workshop in Kanjiracode. The public pages open in English or Tamil. Customers can check hours, filter services, call the workshop, get directions or open a WhatsApp enquiry. Vehicle details and messages stay in the browser until the visitor opens WhatsApp. They are never written to the settings database.
 
-## Pages
+[Website](https://lakshmi-auto-works.pages.dev/) · [Workshop admin](https://lakshmi-auto-works.pages.dev/admin)
 
-| File | What visitors can do |
-| --- | --- |
-| [index.html](index.html) | Browse the workshop introduction, photos and featured services. |
-| [services.html](services.html) | Filter six services by symptom and select one for an enquiry. |
-| [workshop.html](workshop.html) | Plan a visit and read answers about timing, location and estimates. |
-| [contact.html](contact.html) | Check hours, copy the address, open directions and prepare a WhatsApp message. |
+## Publish on Cloudflare Pages
 
-## Run locally
+Keep the Git project root at the repository root. Use Node 22.13 or later, the build command `npm run build` and the output directory `dist`. The `functions` folder sits beside `dist` in the repository. Deploy from the connected GitHub project to include the settings API.
 
-Use a current Node.js LTS release (20 or newer). There are no third-party npm dependencies.
+### Enable admin publishing once
+
+1. In the [Cloudflare dashboard](https://dash.cloudflare.com/), create a D1 database for the workshop, for example `lakshmi-auto-works`. No SQL import is needed.
+2. Open **Workers & Pages → lakshmi-auto-works → Settings → Bindings**. In Production, add a **D1 database** binding named `WORKSHOP_DB` and select the new database.
+3. In **Settings → Variables and Secrets**, add an encrypted secret named `ADMIN_PASSWORD`. Use a unique password-manager-generated password with at least 16 characters. Keep it out of GitHub and public build variables.
+4. Redeploy the production branch to apply both settings. Keep preview deployments separate from production data and secrets.
+5. Open [admin](https://lakshmi-auto-works.pages.dev/admin), sign in, edit a field and choose **Save changes**. Check the public page in another browser. The first successful save creates the database table. Sign out on shared devices.
+
+To change the admin password, replace the secret and redeploy. The database retains the site settings. [Cloudflare binding and secret instructions](https://developers.cloudflare.com/pages/functions/bindings/)
+
+## Edit the website
+
+- **Contact** controls the WhatsApp recipient, optional separate call number and quick enquiry in both languages. Indian numbers accept ten digits or the +91 prefix. A blank call number uses the WhatsApp number. The **Test WhatsApp link** opens a draft without sending it.
+- **Workshop** controls the business name, introductory text, address, PIN and optional Google Maps URL. Leaving the link blank generates directions from the name and address. Remove a Tamil translation to use the corresponding English value.
+- **Hours** uses local Indian time. Each day can be open for a time range, closed or subject to confirmation. Sunday defaults to confirmation.
+- **Services** controls which of the six repairs appear in search filters, service cards and the enquiry form.
+
+Only public settings belong in this editor. All writes require authentication on the server. Competing saves use revision checks. Refresh the site to load changes. The saved database entry takes precedence over the build defaults.
+
+Before publishing is connected, the site uses [the defaults](src/defaults.json). The admin screen can export a replacement JSON file but cannot change the live site. An owner with GitHub write access can replace that file and deploy it. If the API is unreachable or JavaScript is disabled, visitors can see the pre-rendered defaults. Keep those details current, especially when changing the workshop number.
+
+## Local development
+
+Install Node.js 22.13 or newer. Create a local, ignored `.dev.vars` file containing `ADMIN_PASSWORD=` followed by a local test password of at least 16 characters. Use a different password for production.
 
 ```sh
 npm ci
+npm test
 npm run dev
 ```
 
-Open [the local site](http://127.0.0.1:4173/). To check the deployable files, stop the development server and run the following commands.
+Open [the local site](http://127.0.0.1:4173/) or [the local editor](http://127.0.0.1:4173/admin). The preview writes only to `.local/workshop.sqlite`. Run `npm run build` again after changing source files. Use `npm run preview` to serve an existing build.
 
-```sh
-npm test
-npm run build
-npm run preview
-```
+To exercise the actual Pages Function with a local D1 instance, use `npx wrangler pages dev dist --d1 WORKSHOP_DB` after building. Never commit local environment files or SQLite files.
 
-## Deploy
+## How it loads
 
-Use a static host with the repository root as the working directory. Set the build command to `npm run build` and the publish directory to `dist`. The build copies all four HTML files, local fonts, images, icons, CSS and JavaScript. No API key or server process is required for production. Keep the relative paths intact for subdirectory hosting.
-
-## Maintain the content
-
-- Edit the English text in the HTML pages and the matching Tamil text in `data-ta` attributes. The language button saves only the language preference in local storage.
-- Update hours in `js/workshop.js`, the schedule in `contact.html` and the structured data in `index.html` together. Times follow Asia/Kolkata. The [Justdial listing](https://www.justdial.com/Kanyakumari/Lekshmi-Auto-Electrical-Works-Opposite-Rc-Church-Kanjiracode/9999P4653-4653-180806105807-T4Q3_BZDET) gives ambiguous Sunday hours, so visitors are asked to call.
-- The enquiry tool prepares text locally. Visitors copy the text and send it through the WhatsApp option on Justdial. The site does not submit or save enquiries or confirm appointments. The listing is used because a direct phone number has not been verified.
-- The photographs are AI-generated illustrations of vehicle components and testing. Replace them in `assets/images` with approved business photos as available. Local Barlow Condensed and DM Sans web fonts include their SIL Open Font Licenses under `assets/fonts`.
+The build renders React to HTML for Home, Services, Workshop and Contact. React then handles navigation without downloading a new document. The admin panel has a separate entry point. The homepage uses a responsive WebP photo, defers off-screen imagery and only loads other slides on request. Local Latin WOFF2 fonts come from Fontsource with their licenses in the build. The original vehicle component images are AI-generated illustrations.
