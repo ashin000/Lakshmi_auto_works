@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101113">
+  <title>Electrical repair services | Lekshmi Auto Electrical Works</title>
+  <meta name="description" content="Explore electrical repairs for batteries, alternators, starter motors, wiring, lights and warning indicators at our Kanjiracode workshop.">
+  <meta property="og:title" content="Electrical repair services | Lekshmi Auto Electrical Works">
+  <meta property="og:description" content="Explore electrical repairs for batteries, alternators, starter motors, wiring, lights and warning indicators at our Kanjiracode workshop.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/icons/bolt.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/barlow-condensed-700.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/workshop.js" defer></script>
+  <script src="js/site.js" defer></script>
+
+</head>
+<body>
+  <a class="skip" href="#main" data-ta="உள்ளடக்கத்திற்குச் செல்ல">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="logo" href="index.html" aria-label="Lekshmi Auto Electrical Works">
+          <img src="assets/icons/bolt.svg" width="52" height="46" alt="">
+          <span>LEKSHMI<small>AUTO ELECTRICAL WORKS</small></span>
+        </a>
+      <nav id="primary" aria-label="Main">
+          <a href="index.html" data-ta="முகப்பு">Home</a>
+          <a href="services.html" aria-current="page" data-ta="சேவைகள்">Services</a>
+          <a href="workshop.html" data-ta="பணிமனை">Workshop</a>
+          <a href="contact.html" data-ta="தொடர்பு">Contact</a>
+      </nav>
+      <div class="controls">
+        <button type="button" class="language" id="language" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h12M8 2v3M4 8q2 5 8 8M12 5Q10 14 3 18m10 3 5-12 5 12m-8-4h6"/></svg><span lang="ta">தமிழ்</span></button>
+        <a class="button gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lekshmi+Auto+Electrical+Works,+Opposite+RC+Church,+TVM+Main+Road,+Kanjiracode,+Kanyakumari,+Tamil+Nadu+629155" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8Z"/></svg><span data-ta="வழிகாட்டு">Get directions</span></a>
+        <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="banner parts">
+      <div class="wrap">
+        <p class="eyebrow" data-ta="பணிமனை சேவைகள்">Workshop services</p>
+        <h1 data-ta="மின் பழுதுபார்ப்பு">Electrical repairs</h1>
+        <p class="lead" data-ta="உங்கள் வாகனத்தில் உள்ள பிரச்சினையைத் தேர்ந்தெடுத்து, அதற்கான சேவைகளைப் பாருங்கள். வாகனத்தைச் சோதித்த பிறகே காரணம் தெரியவரும்.">Choose the problem you’ve noticed to see which services to ask about. A vehicle inspection will confirm the cause.</p>
+      </div>
+    </section>
+
+    <section class="catalogue paper pad">
+      <div class="wrap">
+        <div id="filters" role="group" aria-label="Filter by symptom" hidden>
+          <button type="button" data-filter="all" aria-pressed="true" data-ta="அனைத்தும்">All services</button>
+          <button type="button" data-filter="start" aria-pressed="false" data-ta="ஸ்டார்ட் ஆகவில்லை">Won’t start</button>
+          <button type="button" data-filter="drain" aria-pressed="false" data-ta="சார்ஜ் குறைகிறது">Battery drains</button>
+          <button type="button" data-filter="lights" aria-pressed="false" data-ta="விளக்கு பிரச்சினை">Light problems</button>
+          <button type="button" data-filter="accessories" aria-pressed="false" data-ta="சாதனம் இயங்கவில்லை">Accessories cut out</button>
+          <button type="button" data-filter="warning" aria-pressed="false" data-ta="எச்சரிக்கை விளக்கு">Warning light</button>
+        </div>
+        <p id="result-count" class="sr-only" role="status"></p>
+        <div class="cards directory">
+          <article class="service-card" id="battery" data-topics="start drain">
+            <img src="assets/icons/battery.svg" width="54" height="54" alt="">
+            <h2 data-ta="பேட்டரி சோதனை">Battery testing</h2>
+            <p data-ta="இரவில் பேட்டரி சார்ஜ் குறைகிறதா? இன்ஜின் மெதுவாகச் சுழல்கிறதா?">The battery runs flat overnight or the engine turns over slowly.</p>
+            <p class="advice" data-ta="பேட்டரியின் நிலை, முனைகள் மற்றும் இணைப்புகளைச் சரிபார்க்கச் சொல்லுங்கள்.">Ask for a battery test and a check of the terminals and connections.</p>
+            <a class="text-link" href="contact.html?service=battery#enquiry"><span data-ta="இது பற்றி விசாரிக்க">Enquire about this</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="service-card" id="starter" data-topics="start">
+            <img src="assets/icons/starter.svg" width="54" height="54" alt="">
+            <h2 data-ta="ஸ்டார்டர் மற்றும் இக்னிஷன்">Starter &amp; ignition</h2>
+            <p data-ta="சாவியைத் திருப்பும்போது சத்தம் மட்டும் வந்து இன்ஜின் இயங்கவில்லையா?">You turn the key and hear a click, but the engine won’t turn.</p>
+            <p class="advice" data-ta="ஒவ்வொரு முறையும் சத்தம் வருகிறதா அல்லது சில நேரங்களில் மட்டுமா என்று சொல்லுங்கள்.">Mention whether the click happens on every attempt or only sometimes.</p>
+            <a class="text-link" href="contact.html?service=starter#enquiry"><span data-ta="இது பற்றி விசாரிக்க">Enquire about this</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="service-card" id="wiring" data-topics="lights accessories drain">
+            <img src="assets/icons/wiring.svg" width="54" height="54" alt="">
+            <h2 data-ta="வயரிங் மற்றும் ஃபியூஸ்">Wiring &amp; fuses</h2>
+            <p data-ta="ஃபியூஸ் அடிக்கடி போகிறதா? மேடு பள்ளங்களில் மின் சாதனங்கள் நின்று விடுகிறதா?">A fuse keeps blowing or an accessory cuts out on bumpy roads.</p>
+            <p class="advice" data-ta="ஒன்றாக நின்றுபோகும் சாதனங்கள் மற்றும் சமீபத்தில் பொருத்திய உபகரணங்களைப் பற்றி சொல்லுங்கள்.">Tell us which accessories stop working together and if anything was fitted recently.</p>
+            <a class="text-link" href="contact.html?service=wiring#enquiry"><span data-ta="இது பற்றி விசாரிக்க">Enquire about this</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="service-card" id="lighting" data-topics="lights">
+            <img src="assets/icons/lighting.svg" width="54" height="54" alt="">
+            <h2 data-ta="லைட் மற்றும் சிக்னல்">Lights &amp; indicators</h2>
+            <p data-ta="முன்விளக்கு மினுமினுக்கிறதா? பிரேக் லைட் அல்லது இண்டிகேட்டர் இயங்கவில்லையா?">Headlights flicker, a brake light fails or an indicator stops blinking.</p>
+            <p class="advice" data-ta="எந்தப் பக்கத்தில் பிரச்சினை, இன்ஜின் ஓடும்போதும் அது ஏற்படுகிறதா என்று சொல்லுங்கள்.">Let us know which side is affected and whether it happens with the engine running.</p>
+            <a class="text-link" href="contact.html?service=lighting#enquiry"><span data-ta="இது பற்றி விசாரிக்க">Enquire about this</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="service-card" id="alternator" data-topics="drain lights warning">
+            <img src="assets/icons/alternator.svg" width="54" height="54" alt="">
+            <h2 data-ta="ஆல்டர்னேட்டர் மற்றும் சார்ஜிங்">Alternator &amp; charging</h2>
+            <p data-ta="பேட்டரி எச்சரிக்கை விளக்கு அணையவில்லையா? பயணத்திற்குப் பிறகும் சார்ஜ் குறைகிறதா?">The battery light stays on or the battery loses charge after a drive.</p>
+            <p class="advice" data-ta="ஆல்டர்னேட்டர் வெளியீடு மற்றும் சார்ஜிங் இணைப்புகளைச் சோதிக்கச் சொல்லுங்கள்.">Ask for an alternator output test and a check of the charging circuit.</p>
+            <a class="text-link" href="contact.html?service=alternator#enquiry"><span data-ta="இது பற்றி விசாரிக்க">Enquire about this</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </article>
+          <article class="service-card" id="diagnostics" data-topics="warning accessories start">
+            <img src="assets/icons/diagnostics.svg" width="54" height="54" alt="">
+            <h2 data-ta="மின் கோளாறு சோதனை">Electrical diagnostics</h2>
+            <p data-ta="எச்சரிக்கை விளக்கு அவ்வப்போது எரிகிறதா? பல மின் சாதனங்கள் ஒரே நேரத்தில் செயலிழக்கிறதா?">A warning light comes and goes or several electrical systems act up at once.</p>
+            <p class="advice" data-ta="டாஷ்போர்டில் தோன்றும் குறியீட்டையும் முதலில் எப்போது கவனித்தீர்கள் என்பதையும் சொல்லுங்கள்.">Describe the dashboard symbol and when you first noticed the problem.</p>
+            <a class="text-link" href="contact.html?service=diagnostics#enquiry"><span data-ta="இது பற்றி விசாரிக்க">Enquire about this</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+        <div class="help">
+          <h2 data-ta="உங்கள் பிரச்சினை பட்டியலில் இல்லையா?">Can’t find your issue?</h2>
+          <a class="button dark" href="contact.html#enquiry"><span data-ta="பிரச்சினையை விவரிக்க">Describe the fault</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" data-ta="பணிமனைக்கு வாருங்கள்">Visit the workshop</p>
+          <h2 data-ta="ஆர்.சி. சர்ச் எதிரில், டி.வி.எம். மெயின் ரோடு">Opposite RC Church, TVM Main Road</h2>
+          <p data-ta="காஞ்சிரகோடு, கன்னியாகுமரி, தமிழ்நாடு 629155">Kanjiracode, Kanyakumari, Tamil Nadu 629155</p>
+        </div>
+        <div class="actions">
+          <a class="button dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Lekshmi+Auto+Electrical+Works,+Opposite+RC+Church,+TVM+Main+Road,+Kanjiracode,+Kanyakumari,+Tamil+Nadu+629155" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 21 3l-7 18-3-8Z"/></svg><span data-ta="வழிகாட்டு">Get directions</span></a>
+          <a class="text-link" href="contact.html#hours"><span data-ta="வேலை நேரம்">Opening hours</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <a class="logo" href="index.html" aria-label="Lekshmi Auto Electrical Works">
+          <img src="assets/icons/bolt.svg" width="52" height="46" alt="">
+          <span>LEKSHMI<small>AUTO ELECTRICAL WORKS</small></span>
+        </a>
+        <nav aria-label="Footer">
+          <a href="index.html" data-ta="முகப்பு">Home</a>
+          <a href="services.html" aria-current="page" data-ta="சேவைகள்">Services</a>
+          <a href="workshop.html" data-ta="பணிமனை">Workshop</a>
+          <a href="contact.html" data-ta="தொடர்பு">Contact</a>
+        </nav>
+        <a class="text-link" href="#main"><span data-ta="மேலே செல்ல">Back to top</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+      </div>
+      <div class="fineprint">
+        <span>© Lekshmi Auto Electrical Works</span>
+        <span data-ta="காஞ்சிரகோடு, கன்னியாகுமரி, தமிழ்நாடு">Kanjiracode, Kanyakumari, Tamil Nadu</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
